@@ -56,3 +56,11 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+
+# Next.js
+.next/
+out/
+node_modules/
+
+# Vercel
+.vercel

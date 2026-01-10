@@ -1,14 +1,27 @@
 # 提案資料自動作成AI
 
-AIを活用して、プロフェッショナルなビジネス提案書を自動生成するPythonツールです。
+AIを活用して、プロフェッショナルなビジネス提案書を自動生成するシステムです。
+
+## 2つの使い方
+
+### 1. Webアプリケーション版（推奨）
+- ブラウザから簡単に利用可能
+- 直感的なフォームUIで入力
+- Vercelで本番デプロイ可能
+- リアルタイムプレビュー＆ダウンロード
+
+### 2. コマンドライン版
+- YAML/JSON設定ファイルベース
+- 自動化・バッチ処理に最適
+- CI/CDパイプラインに組み込み可能
 
 ## 特徴
 
 - **高品質な提案書生成**: Claude AI（Opus 4.5）を使用して、説得力のある提案資料を自動作成
-- **カスタマイズ可能**: YAML/JSON形式の設定ファイルで、プロジェクト内容を柔軟に設定
+- **カスタマイズ可能**: Webフォームまたは設定ファイルで、プロジェクト内容を柔軟に設定
 - **構造化された出力**: 表紙からまとめまで、完全な提案書の構成を自動生成
 - **Markdown形式**: 読みやすく、さまざまな形式への変換が容易
-- **簡単な操作**: コマンドラインから簡単に実行可能
+- **簡単な操作**: Webブラウザまたはコマンドラインから簡単に実行可能
 
 ## 生成される提案書の構成
 
@@ -23,7 +36,29 @@ AIを活用して、プロフェッショナルなビジネス提案書を自動
 9. 実績と強み
 10. まとめと次のステップ
 
-## インストール
+## クイックスタート
+
+### Webアプリケーション版
+
+Vercelにデプロイして使用する方法は [DEPLOYMENT.md](./DEPLOYMENT.md) を参照してください。
+
+**ローカルで実行：**
+
+```bash
+# 依存関係のインストール
+npm install
+
+# 環境変数の設定
+cp .env.example .env.local
+# .env.localを編集してANTHROPIC_API_KEYを設定
+
+# 開発サーバーの起動
+npm run dev
+```
+
+ブラウザで [http://localhost:3000](http://localhost:3000) を開きます。
+
+## コマンドライン版のインストール
 
 ### 必要要件
 
@@ -203,11 +238,60 @@ MIT License
 3. ANTHROPIC_API_KEYが正しく設定されているか
 4. 設定ファイルの形式が正しいか（YAMLまたはJSON）
 
+## Vercelへのデプロイ
+
+Webアプリケーション版をVercelにデプロイする詳細な手順は [DEPLOYMENT.md](./DEPLOYMENT.md) を参照してください。
+
+**簡単なデプロイ手順：**
+
+```bash
+# Vercel CLIのインストール
+npm install -g vercel
+
+# Vercelにログイン
+vercel login
+
+# デプロイ
+vercel
+
+# 環境変数の設定
+vercel env add ANTHROPIC_API_KEY
+
+# 本番デプロイ
+vercel --prod
+```
+
+## プロジェクト構成
+
+```
+Tutorial/
+├── pages/                   # Next.jsページ
+│   ├── index.tsx           # メインのWebUI
+│   ├── _app.tsx            # Appコンポーネント
+│   └── api/
+│       └── generate.ts     # 提案書生成API
+├── styles/                 # CSSスタイル
+│   ├── globals.css
+│   └── Home.module.css
+├── examples/               # サンプル設定ファイル
+│   ├── example_config.yaml
+│   └── example_config_ai.yaml
+├── proposal_generator.py   # CLIツール（Python）
+├── config_template.yaml    # 設定テンプレート
+├── package.json           # Node.js依存関係
+├── requirements.txt       # Python依存関係
+├── vercel.json           # Vercel設定
+├── README.md             # このファイル
+└── DEPLOYMENT.md         # デプロイメントガイド
+```
+
 ## 今後の改善予定
 
 - [ ] PDFへの直接出力機能
 - [ ] テンプレートのカスタマイズ機能
 - [ ] 複数言語対応（英語、中国語など）
-- [ ] Webインターフェースの追加
+- [x] Webインターフェースの追加
 - [ ] グラフや図表の自動生成
 - [ ] 過去の提案書からの学習機能
+- [ ] ユーザー認証機能
+- [ ] 提案書テンプレートの保存・再利用機能
